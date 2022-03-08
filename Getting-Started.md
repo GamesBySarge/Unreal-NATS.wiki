@@ -4,6 +4,8 @@ To make it easier to get started with Unreal-NATS, this document will describe h
 
 ## Create Project
 
+Create the Unreal Project and add at least one C++ class if you haven't already.  Even if you already have a project, I highly recommend you start with a fresh project for experimenting.  You can always copy your code to your real project later.
+
 ## Download GBSNats source
 
 If you're using `git`, the best way is to use a `git submodule`.
