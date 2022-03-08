@@ -2,6 +2,12 @@
 
 To make it easier to get started with Unreal-NATS, this document will describe how to set up an example project in Unreal Engine which uses the plugin.
 
+## Temporary Dependencies
+
+In the near future I expect these dependencies to go away, but for now they're necessary.
+
+Look in BUILDING.md in the source code for instructions.
+
 ## Create Project
 
 Create the Unreal Project and add at least one C++ class if you haven't already.  Even if you already have a project, I highly recommend you start with a fresh project for experimenting.  You can always copy your code to your real project later.
