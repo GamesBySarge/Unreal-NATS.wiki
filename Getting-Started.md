@@ -38,11 +38,13 @@ Engine\Build\BatchFiles\Build.bat <project>Editor Win64 Debug <project_folder>\<
 
 ## Temporary Dependencies
 
-Copy these files from `<vcpkg_folder>\installed\x64-windows\bin` to `<projet_folder>\Plugins\GBSNats\Binaries\Win64`
+Copy these files to `<projet_folder>\Plugins\GBSNats\Binaries\Win64`
 
 ```
-libcrypto-1_1-x64.dll
-libssl-1_1-x64.dll
+<vcpkg_folder>\installed\x64-windows\bin\libcrypto-1_1-x64.dll
+<vcpkg_folder>\installed\x64-windows\bin\libssl-1_1-x64.dll
+<project_folder>\Plugins\GBSNats\ThirdParty\nats\Binaries\lib\nats.dll
+<project_folder>\Plugins\GBSNats\ThirdParty\nats\Binaries\bin\protobuf-c.dll
 ```
 
 
