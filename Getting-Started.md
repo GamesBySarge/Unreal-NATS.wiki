@@ -36,3 +36,15 @@ Engine\Build\BatchFiles\Build.bat <project> Win64 Debug <project_folder>\<projec
 Engine\Build\BatchFiles\Build.bat <project>Editor Win64 Debug <project_folder>\<project>.uproject
 ```
 
+## Temporary Dependencies
+
+Copy these files from `<vcpkg_folder>\installed\x64-windows\bin` to `<projet_folder>\Plugins\GBSNats\Binaries\Win64`
+
+```
+libcrypto-1_1-x64.dll
+libssl-1_1-x64.dll
+```
+
+
+
+
