@@ -32,8 +32,8 @@ git submodule update --init --recursive
 From the Unreal Engine source folder, run the following.
 
 ```bat
-Engine\Build\BatchFiles\Build.bat <project> Win64 Debug <project_folder>\<project>.uproject
-Engine\Build\BatchFiles\Build.bat <project>Editor Win64 Debug <project_folder>\<project>.uproject
+Engine\Build\BatchFiles\Build.bat <project> Win64 Development <project_folder>\<project>.uproject
+Engine\Build\BatchFiles\Build.bat <project>Editor Win64 Development <project_folder>\<project>.uproject
 ```
 
 ## Temporary Dependencies
