@@ -77,7 +77,7 @@ git checkout main
 git submodule update --init --recursive
 echo %VCPKG_ROOT%
 ```
-> Note: Make sure to use the correct path to `vcpkg` in this step.
+> Note: Make sure `VCPKG_ROOT` is set appropriately.
 
 ## Build
 
