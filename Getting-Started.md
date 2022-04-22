@@ -18,6 +18,8 @@ See the Unreal Engine documentation on how to build Unreal Engine.
 
 Create the Unreal Project and add at least one C++ class if you haven't already.  Even if you already have a project, I highly recommend you start with a fresh project for experimenting.  You can always copy your code to your real project later.
 
+> Note: Unreal Engine has problems with long file names and with spaces in folders and project names, so it's highly recommended that you keep your projects in as close to a root folder as possible.
+
 ## Install the dependencies
 
 ### Install vcpkg
