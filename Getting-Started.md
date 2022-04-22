@@ -2,6 +2,18 @@
 
 To make it easier to get started with Unreal-NATS, this document will describe how to set up an example project in Unreal Engine which uses the plugin.
 
+## Dependencies
+
+Unreal Engine Source
+* 4.27
+* 5.0
+
+CMake 3.21 or greater
+
+Visual Studio 2019 or greater
+
+See the Unreal Engine documentation on how to build Unreal Engine.
+
 ## Temporary Dependencies
 
 In the near future I expect these dependencies to go away, but for now they're necessary.
