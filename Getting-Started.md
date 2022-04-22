@@ -35,7 +35,7 @@ mkdir Plugins
 cd Plugins
 git submodule add https://github.com/GamesBySarge/Unreal-NATS.git GBSNats
 cd GBSNats
-git checkout 1-windows-build
+git checkout main
 git submodule update --init --recursive
 ```
 
