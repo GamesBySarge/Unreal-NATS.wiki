@@ -28,26 +28,22 @@ Install `vcpkg` in an easy to remember location (i.e. `C:\vcpkg`, for example
 git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
 C:\vcpkg\bootstrap-vcpkg.bat
 ```
-> Note: Take careful note of the install path of `vcpkg`.  We will need it in later steps.
-> Also make sure to set `VCPKG_ROOT` environment variable to the location of vcpkg (i.e. `C:\vcpkg`).  Be sure this is set through the `Windows Control Panel`.  You may need to close and re-open all of your cmd prompts, or reboot for the changes to take place.
+> Note: Make sure to set `VCPKG_ROOT` environment variable to the location of vcpkg (i.e. `C:\vcpkg`).  Be sure this is set through the `Windows Control Panel`.  You may need to close and re-open all of your cmd prompts, or reboot for the changes to take place.
 
 ### Install openssl
 
 Using `vcpkg`, install `openssl`
 
 ```bat
-C:\vcpkg\vcpkg install openssl:x64-windows
+%VCPKG_ROOT%\vcpkg install openssl:x64-windows
 ```
-> Note: Make sure to use the correct path to `vcpkg` in this step.
-
 ### Install protobuf
 
 Using `vcpkg`, install `protobuf`
 
 ```bat
-C:\vcpkg\vcpkg install protobuf:x64-windows
+%VCPKG_ROOT%\vcpkg install protobuf:x64-windows
 ```
-> Note: Make sure to use the correct path to `vcpkg` in this step.
 
 ## Download GBSNats source
 
