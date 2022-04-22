@@ -29,6 +29,7 @@ git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
 C:\vcpkg\bootstrap-vcpkg.bat
 ```
 > Note: Take careful note of the install path of `vcpkg`.  We will need it in later steps.
+> Also make sure to set `VCPKG_ROOT` environment variable to the location of vcpkg (i.e. `C:\vcpkg`).  Be sure this is set through the `Windows Control Panel`.  You may need to close and re-open all of your cmd prompts, or reboot for the changes to take place.
 
 ### Install openssl
 
@@ -64,10 +65,9 @@ git submodule add https://github.com/GamesBySarge/Unreal-NATS.git GBSNats
 cd GBSNats
 git checkout main
 git submodule update --init --recursive
-set VCPKG_DIR=C:\vcpkg
-ThirdParty\nats\BUILD.GBS.bat ../..
+echo %VCPKG_ROOT%
 ```
-> Note: Make sure to use the correct path to `vcpkg` in this step.
+> Note: Make sure `VCPKG_ROOT` is set appropriately.
 
 ### Cloning directly from GBSNats Git repository
 
@@ -79,8 +79,7 @@ git clone https://github.com/GamesBySarge/Unreal-NATS.git GBSNats
 cd GBSNats
 git checkout main
 git submodule update --init --recursive
-set VCPKG_DIR=C:\vcpkg
-ThirdParty\nats\BUILD.GBS.bat ../..
+echo %VCPKG_ROOT%
 ```
 > Note: Make sure to use the correct path to `vcpkg` in this step.
 
@@ -94,13 +93,15 @@ Engine\Build\BatchFiles\Build.bat <project>Editor Win64 Development -Project="<p
 ```
 > Note: These commands will not work in `PowerShell`.  Please make sure to use a `command prompt shell` to execute these commands.
 
-## Temporary Dependencies
+## Update
 
-Copy these files to `<project_folder>\Plugins\GBSNats\Binaries\Win64`
+From time to time if you need to update your version of GBSNats, change to that directory and run the following
 
+```bat
+cd <project_folder>\Plugins\GBSNats
+git pull --recurse-submodules
 ```
-<vcpkg_folder>\installed\x64-windows\bin\libcrypto-1_1-x64.dll
-<vcpkg_folder>\installed\x64-windows\bin\libssl-1_1-x64.dll
-<project_folder>\Plugins\GBSNats\ThirdParty\nats\Binaries\lib\nats.dll
-<project_folder>\Plugins\GBSNats\ThirdParty\nats\Binaries\bin\protobuf-c.dll
-```
+
+## Clean Build
+
+To clean your project, delete the `Binaries` and `Intermediate` folders, as well as the `Plugins\GBSNats\ThirdParty\nats\Binaries` and `Plugins\GBSNats\ThirdParty\nats\Intermediate` folders.
