@@ -14,21 +14,48 @@ Visual Studio 2019 or greater
 
 See the Unreal Engine documentation on how to build Unreal Engine.
 
-## Temporary Dependencies
-
-In the near future I expect these dependencies to go away, but for now they're necessary.
-
-Look in BUILDING.md in the source code for instructions.
-
 ## Create Project
 
 Create the Unreal Project and add at least one C++ class if you haven't already.  Even if you already have a project, I highly recommend you start with a fresh project for experimenting.  You can always copy your code to your real project later.
 
+## Install the dependencies
+
+### Install vcpkg
+
+Install `vcpkg` in an easy to remember location (i.e. `C:\vcpkg`, for example
+
+```bat
+git clone https://github.com/microsoft/vcpkg.git C:\vcpkg
+C:\vcpkg\bootstrap-vcpkg.bat
+```
+> Note: Take careful note of the install path of `vcpkg`.  We will need it in later steps.
+
+### Install openssl
+
+Using `vcpkg`, install `openssl`
+
+```bat
+C:\vcpkg\vcpkg install openssl:x64-windows
+```
+> Note: Make sure to use the correct path to `vcpkg` in this step.
+
+### Install protobuf
+
+Using `vcpkg`, install `protobuf`
+
+```bat
+C:\vcpkg\vcpkg install protobuf:x64-windows
+```
+> Note: Make sure to use the correct path to `vcpkg` in this step.
+
 ## Download GBSNats source
 
-If you're using `git`, the best way is to use a `git submodule`.
+### Inside of existing Git repository managed source
+
+If you're using `git`, the best way is to use the `git submodule` command to import the GBSNats Git repository as a submodule within an existing repository.
 
 In a command prompt shell, from within your project folder where the `uproject` file exists do the following.
+> Note: It is important to make sure you are executing these commands in a `command prompt shell` and not a `PowerShell` terminal. This sequence of commands will not execute correctly in a `PowerShell` terminal.
 
 ```bat
 mkdir Plugins
@@ -37,20 +64,39 @@ git submodule add https://github.com/GamesBySarge/Unreal-NATS.git GBSNats
 cd GBSNats
 git checkout main
 git submodule update --init --recursive
+set VCPKG_DIR=C:\vcpkg
+ThirdParty\nats\BUILD.GBS.bat ../..
 ```
+> Note: Make sure to use the correct path to `vcpkg` in this step.
+
+### Cloning directly from GBSNats Git repository
+
+In the top level folder of the Unreal Engine project where the `*.uproject` file exists, execute the following commands.
+
+```bat
+mkdir Plugins
+git clone https://github.com/GamesBySarge/Unreal-NATS.git GBSNats
+cd GBSNats
+git checkout main
+git submodule update --init --recursive
+set VCPKG_DIR=C:\vcpkg
+ThirdParty\nats\BUILD.GBS.bat ../..
+```
+> Note: Make sure to use the correct path to `vcpkg` in this step.
 
 ## Build
 
 From the Unreal Engine source folder, run the following.
 
 ```bat
-Engine\Build\BatchFiles\Build.bat <project> Win64 Development <project_folder>\<project>.uproject
-Engine\Build\BatchFiles\Build.bat <project>Editor Win64 Development <project_folder>\<project>.uproject
+Engine\Build\BatchFiles\Build.bat <project> Win64 Development -Project="<project_folder>\<project>.uproject"
+Engine\Build\BatchFiles\Build.bat <project>Editor Win64 Development -Project="<project_folder>\<project>.uproject"
 ```
+> Note: These commands will not work in `PowerShell`.  Please make sure to use a `command prompt shell` to execute these commands.
 
 ## Temporary Dependencies
 
-Copy these files to `<projet_folder>\Plugins\GBSNats\Binaries\Win64`
+Copy these files to `<project_folder>\Plugins\GBSNats\Binaries\Win64`
 
 ```
 <vcpkg_folder>\installed\x64-windows\bin\libcrypto-1_1-x64.dll
@@ -58,7 +104,3 @@ Copy these files to `<projet_folder>\Plugins\GBSNats\Binaries\Win64`
 <project_folder>\Plugins\GBSNats\ThirdParty\nats\Binaries\lib\nats.dll
 <project_folder>\Plugins\GBSNats\ThirdParty\nats\Binaries\bin\protobuf-c.dll
 ```
-
-
-
-
